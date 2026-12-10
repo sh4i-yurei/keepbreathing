@@ -18,3 +18,10 @@ deploy/certs/
 node_modules/
 playwright-report/
 test-results/
+
+# python test and mutation tooling
+mutants/
+.coverage
+coverage.xml
+__pycache__/
+.pytest_cache/

@@ -101,3 +101,14 @@ jobs:
         with:
           args: --no-progress --root-dir "$(pwd)/site" 'site/**/*.html'
           fail: true
+
+  # Unit tests of scripts/check-structure.py with a 100% branch-coverage floor,
+  # and mutation testing of the functions a push changes, through the shared
+  # Python workflow.
+  python:
+    uses: sh4i-yurei/ci-workflows/.github/workflows/python.yml@6c7363c6742cde2f534b80d88fab0e992641116e
+    with:
+      coverage_floor: 100
+      caller_workflow: .github/workflows/ci.yml
+      caller_job: python
+      install_command: python -m pip install pytest==9.1.1 pytest-cov==7.1.0

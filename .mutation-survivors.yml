@@ -1,0 +1,6 @@
+- mutant: "scripts.check-structure.xǁPageǁ__init____mutmut_4"
+  reason: "The root element's attributes are never read. The root is never a child of another element, so has_class is never called on it, and Element(None, None) and Element(None, {}) build the same tree for every page."
+- mutant: scripts.check-structure.x_read__mutmut_6
+  reason: "Python codec names are case insensitive; UTF-8 and utf-8 decode every page to the same text and raise the same errors."
+- mutant: scripts.check-structure.x_main__mutmut_28
+  reason: "failed is only read by '1 if failed else 0'. None and False are both false there, and every page that has a problem sets it to True, so the exit code is the same for every site."
