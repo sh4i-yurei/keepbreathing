@@ -1,0 +1,9 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mutmut]
+source_paths = ["scripts"]
+also_copy = ["site"]
+cache_invalidation_files = ["tests/*.py", "tests/**/*.py"]
+on_dependency_change = "rerun"
+pytest_add_cli_args_test_selection = ["tests/test_check_structure.py"]

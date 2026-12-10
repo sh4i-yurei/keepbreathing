@@ -71,17 +71,18 @@ python3 scripts/check-structure.py
 
 ## CI and deployment
 
-Five checks run on every push:
+Six checks run on every push:
 
 | Check | What it does | Required |
 |---|---|---|
 | HTML validity | The Nu Html Checker over every page | Yes |
-| Structure and assets | Tag balance, image paths resolve, no duplicate ids | Yes |
+| Structure and assets | Tag balance, image paths resolve, no duplicate ids, same-site `#` links resolve, recent posts match the blog | Yes |
+| Python tests | Unit tests, branch coverage and mutation testing of the structure check | Yes |
 | Browser end-to-end | The Playwright test above | Yes |
 | nginx config | Syntax and HTTP responses for the nginx servers and API proxy | Yes |
 | Links | Dead link check | No, advisory |
 
-`main` is protected: the four required checks must pass, force pushes and
+`main` is protected: the five required checks must pass, force pushes and
 deletions are blocked, and administrators are not exempt.
 
 Merging to `main` deploys automatically once CI passes. The deploy runs over an
