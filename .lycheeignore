@@ -16,3 +16,9 @@
 # Red Hat's documentation site returns 403 to CI runners and to curl with a
 # browser user agent. The hardening guide is live in a browser.
 ^https://docs\.redhat\.com/
+
+# GNU's web server rate-limits GitHub's hosted runners. The Bash manual link
+# answered 429 Too Many Requests or timed out in 15 of the 18 failed link checks
+# from September to December 2026, while it answers 200 in half a second from a
+# home connection. The manual is live in a browser.
+^https://www\.gnu\.org/
