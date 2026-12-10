@@ -21,7 +21,7 @@ container and passes the contact form's `/api/` calls to the separate contact AP
 | `.github/workflows/ci.yml` | Run HTML validity, structure, the browser test, nginx config and the advisory link check | GitHub Actions on every push | A failed required job blocks the merge | Deploy anything; rename a job without updating `main`'s protection, which requires the jobs by name |
 | `.github/workflows/deploy.yml` | Deploy `main` once its CI run passes, or by hand | `workflow_run` on CI completed, filtered to `main`; `workflow_dispatch` | Skips the deploy when CI failed | React to a CI run on any branch but `main` |
 | `deploy/deploy-site.sh` | The deploy key's forced command on the web server: fast-forward to `origin/main`, validate the nginx config, and reload nginx in the existing container after every passing validation | Run by sshd for the restricted key | Stops at the first failed step | Run a command the client asks for |
-| `deploy/nginx/`, `deploy/quadlet/`, `deploy/docker-compose.yml` | The web container and its configuration | A Quadlet unit, `nginx.conf` and shared `site.conf` | — | Hold a secret |
+| `deploy/nginx/`, `deploy/quadlet/` | The web container and its configuration | A Quadlet unit, `nginx.conf` and shared `site.conf` | — | Hold a secret |
 | `deploy/runner/` | The just-in-time self-hosted runner that runs Deploy | A Quadlet unit, `runner-jitconfig.sh` and `start.sh` | The container exits after one job and a fresh one starts | Let the long-lived registration credential into a container |
 
 ## Rules every piece follows
